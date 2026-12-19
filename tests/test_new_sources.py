@@ -102,6 +102,7 @@ class NewSourceTests(unittest.TestCase):
             if source=='jd' and portals==['society']:raise ns.SourceError('login')
         with patch.object(run,'crawl_source',side_effect=fake),patch.object(run.sync_cloud,'drain') as push:
             self.assertEqual(run.main(['crawl','--source','new','--full']),1)
-            self.assertEqual(len(calls),12)
+            self.assertEqual(len(calls),13)
             self.assertIn(('kuaishou','campus'),calls)
+            self.assertIn(('netease','campus'),calls)
             push.assert_not_called()

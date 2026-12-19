@@ -71,12 +71,13 @@ def crawl(*, source, portal, namespace, fetch, parse, page_size, offset_mode=Fal
                     bar.update(len(jobs))
                     bar.set_postfix(page=summary['pages'], queued=summary['queued'], new=summary['new_rows'], skipped=summary['skipped_existing'])
                     consumed = cursor if offset_mode else (cursor-1)*page_size
-                    # 有 total 的源：总数抓满即止；页不满也视作末页。
+                    # 有 total 的源：按已请求的列表槽位是否盖住总数判断结束。
+                    # 跨页去重后本页条数可能小于 page_size，不能据此当成末页。
                     # 无 total 的源（如京东社招）：翻页靠空页（jobs==[]）终止，
                     # 不满页不作为结束依据（服务端可能稳定返回满页，仅末页不满），
                     # 交给 max_pages 兜底，避免第 N 页因 skip/去重导致误停。
                     if total is not None:
-                        if consumed >= total or len(jobs) < page_size:
+                        if consumed >= total:
                             summary['complete'] = True
                             break
                     else:
