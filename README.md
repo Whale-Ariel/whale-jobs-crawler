@@ -108,7 +108,7 @@ python3 run.py crawl --source all --full --refresh-existing
 | bytedance | society、campus | 社招 `portal_type=2`，校招 `portal_type=3`。断点文件名是 `society` / `campus` |
 | tencent | society、campus | 社招 `attrId=1`，校招 `attrId=2,3`。断点文件名是 `tencent_society` / `tencent_campus` |
 | alibaba | society、campus，以及 graduate、research_intern、regular_intern、internship、ali_star | 见下文 |
-| netease | society、internship、dispatch | 同一列表接口，`workType` 分别为 0、1、2。全职存为 society |
+| netease | society、internship、dispatch、campus | 社招/派遣与日常实习走 `hr.163.com`，`workType` 分别为 0、2、1。全职存为 society。实习还包含互娱精英 `104`、云音乐设计 `105`、蛋仔 AI `75`。校招为互娱 `102`、互联网 `103`、雷火 `77`。专项和校招用 `batch_id` 区分项目 |
 | jd | society、campus | 社招带追踪 cookie，响应是没有 total 的列表，空页结束。校招固定 `planId=45`，页码从 0 开始 |
 | meituan | society、campus | 社招 `jobType=3`。校招入口含 1 和 2，其中 2 写入 `program_tags=internship` |
 | baidu | society、campus | 表单请求，每页 10 条 |
@@ -167,6 +167,7 @@ python3 run.py crawl --source alibaba --portal campus --batch-id 当前开放批
 - 阿里校招：`source_site` 为空，`batch_id` 区分届别和实习批次。
 - 字节、腾讯：这两项为空，按来源和招聘形式隔离。
 - 写死批次的公司把批次放进 `batch_id`，因此换届不会覆盖旧项目。
+- 网易 hr 列表的 `batch_id` 为空；校招和专项实习用项目号，雷火 `job_id` 是 `ehr_job_id`。
 - 携程的 `job_id` 是 `fromId`。
 
 本地库打开时升级到 schema version 5，保留已有职位、组织关系和已同步指纹。旧淘天社招补上 `source_site=taotian`。迁移前备份在 `state/migration_backups/`。JSON 状态原子写入。同一频道的进程锁禁止并行跑第二次。同步确认带 `seq` / `version`，避免删掉抓取过程中更新过的记录。

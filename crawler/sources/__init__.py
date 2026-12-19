@@ -109,5 +109,10 @@ def run_source(source, portal, full=False, max_pages_incremental=50, request_int
         return run(portal, full=full, max_pages_incremental=max_pages_incremental,
                    request_interval=request_interval, queue=queue, page_size=page_size,
                    skip_existing=skip_existing)
+    if source == 'netease':
+        from crawler.sources.netease.portal import run
+        return run(portal, full=full, max_pages_incremental=max_pages_incremental,
+                   request_interval=request_interval, queue=queue, page_size=page_size,
+                   skip_existing=skip_existing)
     created = client(source, portal, page_size=page_size, queue=queue, skip_existing=skip_existing)
     return created.execute(full=full, max_pages=max_pages_incremental, interval=request_interval, queue=queue)

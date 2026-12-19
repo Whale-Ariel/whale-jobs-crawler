@@ -241,6 +241,6 @@ class JobParser:
 
 
 def public_raw(post, drop_synthetic_id=False):
-    hidden = {'_crawler_id', '_crawler_city_names'}
+    hidden = {'_crawler_id', '_crawler_city_names', '_crawler_batch_id', '_crawler_site', '_crawler_batch_name'}
     return {key: value for key, value in post.items()
             if key not in hidden and not (drop_synthetic_id and key == 'id')}
